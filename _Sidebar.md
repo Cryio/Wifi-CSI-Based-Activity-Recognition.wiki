@@ -1,4 +1,4 @@
-## **WiFi-CSI-Based Activity Recognition**  
+## **Sidebar**  
 
 ### **Overview**  
 - [[Introduction to HAR](https://github.com/Cryio/Wifi-CSI-Based-Activity-Recognition/wiki/_new?wiki%5Bname%5D=_Sidebar#introduction-to-har)](#introduction-to-har)  
