@@ -1,5 +1,3 @@
-# Results
-
 Performance metrics, known challenges, and planned improvements.
 
 ## Current Findings
