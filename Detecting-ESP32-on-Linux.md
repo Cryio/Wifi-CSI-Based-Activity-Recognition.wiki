@@ -1,5 +1,3 @@
-# Detecting ESP32 on Linux
-
 Here's how to verify your ESP32 is properly detected and drivers are set up on Linux (including Raspberry Pi OS).
 
 ## 1. Check if the Device is Detected
