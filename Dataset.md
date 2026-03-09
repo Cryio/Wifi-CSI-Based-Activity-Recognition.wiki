@@ -21,7 +21,7 @@ These activities were chosen to vary enough in their CSI signature and acoustic 
 
 ### Equipment Setup
 
-- ESP32 configured as Wi-Fi station (`active_sta` mode) connected to a router
+- ESP32 configured as listening device
 - Microphone positioned near the activity area for audio capture
 - Both CSI and audio recording started simultaneously via `data_capture/record_both.py`
 
