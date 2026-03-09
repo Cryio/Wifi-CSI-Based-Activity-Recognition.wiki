@@ -1,5 +1,3 @@
-# References
-
 Academic papers, tools, and resources that informed the design and implementation of this project.
 
 ## This Project's Paper
