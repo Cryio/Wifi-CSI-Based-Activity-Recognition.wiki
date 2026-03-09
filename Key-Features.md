@@ -1,5 +1,3 @@
-# Key Features
-
 ## Non-Intrusive Monitoring
 
 Wi-Fi CSI captures how signal amplitude and phase vary across subcarriers as objects move through a space. Every footstep, arm gesture, or posture change leaves a distinct pattern in the received signal — the system infers activity from these variations without requiring line-of-sight or storing any visual data. This makes it well-suited for privacy-sensitive environments such as hospitals, care homes, and workplaces.
