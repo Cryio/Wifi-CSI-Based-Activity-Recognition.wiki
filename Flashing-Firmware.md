@@ -1,5 +1,3 @@
-# Flashing Firmware
-
 This page walks through the complete process of flashing CSI-capable firmware onto the ESP32 using the **ESP32 CSI Toolkit** by Steven M. Hernandez.
 
 **Prerequisites:** ESP-IDF v4.3 must be installed and sourced before proceeding.
