@@ -1,5 +1,3 @@
-# Data Processing Pipeline
-
 This page describes how raw CSI and audio data is transformed into model-ready inputs.
 
 ## Pipeline Overview
