@@ -4,6 +4,14 @@ Academic papers, tools, and resources that informed the design and implementatio
 
 ---
 
+## Project Publication
+
+1. **Rai, M. et al.** — *BeatWave: WiFi CSI-Based Human Activity Recognition with Multi-Modal Audio Correlation* (Submission M-2633)
+   [m2633-rai final.pdf](m2633-rai final.pdf)
+   The primary paper describing this project's methodology, architecture, and results.
+
+---
+
 ## Primary References
 
 ### CSI-Based Human Activity Recognition
@@ -100,6 +108,7 @@ Academic papers, tools, and resources that informed the design and implementatio
 |------|-----|------|
 | **ESP32 CSI Toolkit** | CSI firmware flashing and data collection | [StevenMHernandez/ESP32-CSI-Tool](https://github.com/StevenMHernandez/esp32-csi-tool) |
 | **ESP-IDF v4.3** | ESP32 development framework | [docs.espressif.com](https://docs.espressif.com/projects/esp-idf/en/v4.3/esp32/index.html) |
+| **ESP32 DevKit** | Hardware pinout and specifications | [esp32-devkit.pdf](esp32-devkit.pdf) |
 | **PyTorch** | Transformer + WGAN-GP training | [pytorch.org](https://pytorch.org) |
 | **TensorFlow/Keras** | 2D CNN training | [tensorflow.org](https://www.tensorflow.org) |
 | **librosa** | Audio loading, mel-spectrogram, pitch shift | [librosa.org](https://librosa.org) |
