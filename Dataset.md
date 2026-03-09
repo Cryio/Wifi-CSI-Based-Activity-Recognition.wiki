@@ -1,120 +1,166 @@
+# Dataset
 
-Dataset Collection for Human Activity Recognition (HAR) Using CSI and Audio Data
-#### 1. Activity Definitions & Setup
-
-Select Activities: Define specific activities to monitor (e.g., walking, sitting, standing, running). Ensure these activities vary enough to be distinguishable by the model.
-
-**Environment Consistency:**
-
-Use a consistent **indoor space** with minimal Wi-Fi interference, where all recordings take place.
-
-Maintain a **fixed distance** between the Wi-Fi devices and the subject performing activities.
-
-**Equipment Setup:** Configure Wi-Fi-enabled devices (e.g., ESP32) in a position with clear signal lines to the activity area. Record CSI and audio data simultaneously to capture the full spatial-temporal characteristics.
-
-#### 2. Data Recording Procedure
-
-**Timing & Segmentation:** Each activity is performed for a set duration (e.g., 5 minutes per activity). To ensure reproducibility, split the data into **fixed-length segments** (e.g., 1-second intervals), yielding multiple samples per activity.
-
-**Recording CSI Data:**
-
-Start capturing CSI packets with a pre-defined frequency. A typical sampling rate is **100 Hz**, capturing 100 CSI packets per second.
-
-Parameters like RSSI, subcarrier amplitude, and phase values are recorded.
-
-
-**Recording Audio Data:**
-
-Audio is recorded at a sampling rate of **16 kHz to 44.1 kHz** to capture relevant acoustic details.
-
-Align audio timestamps with CSI packets to maintain **synchronization**.
-
-#### 3. Organize Data by Activity and Session
-
-For each session, create folders structured by **activity label** (e.g., walking, running), and save each session as a separate sub-folder. This organization facilitates training data segmentation and simplifies data loading.
+This page describes the dataset collection methodology, data structure, activity labelling scheme, and data augmentation techniques used in the WiFi-CSI HAR system.
 
 ---
 
-## Data Structure and Format
+## 1. Activity Definitions and Setup
 
-#### 1. CSI Data Format
+### Activity Selection
 
-**CSV Structure:**
+The system monitors a set of distinct indoor activities:
 
-CSI data is stored in CSV format, with each row representing one capture event:
-``` bash
+- **Walking** — continuous rhythmic footsteps, moderate frequency
+- **Running** — faster, higher-impact footsteps
+- **Sitting** — static period, minimal movement
+- **Standing** — upright but stationary
+- **Falling** — rapid positional change (simulated)
 
-Timestamp, RSSI, Channel, Bandwidth, MCS, Amplitude_Subcarrier_1, ..., Amplitude_Subcarrier_N, Phase_Subcarrier_1, ..., Phase_Subcarrier_N
+These activities were chosen to vary enough in their CSI signature and acoustic profile to be distinguishable by the model.
+
+### Environment Requirements
+
+| Requirement | Details |
+|-------------|---------|
+| **Indoor space** | Minimal external Wi-Fi interference |
+| **Fixed device position** | ESP32 in a consistent location relative to the activity area |
+| **Non-overlapping activities** | Short breaks between activities to prevent data contamination |
+| **Consistent layout** | Room furniture and obstacles remain in the same position across sessions |
+
+### Equipment Setup
+
+- ESP32 configured as Wi-Fi station (`active_sta` mode) connected to a router
+- Microphone positioned near the activity area for audio capture
+- Both CSI and audio recording started simultaneously via `data_capture/record_both.py`
+
+---
+
+## 2. Recording Procedure
+
+### Timing and Segmentation
+
+| Parameter | Value |
+|-----------|-------|
+| Activity duration per session | ~5 minutes per activity |
+| Segment length | 500 samples (5 seconds at 100 Hz) |
+| Overlap | 90% sliding window (step size: 50 samples) |
+
+### CSI Recording
+
+- **Sample rate:** 100 Hz (100 CSI packets per second)
+- **Parameters recorded per packet:** RSSI, channel, bandwidth, MCS, amplitude and phase per subcarrier
+- **File format:** CSV (`csi_data_<timestamp>.csv`)
+
+### Audio Recording
+
+- **Sample rate:** 16,000 – 44,100 Hz
+- **File format:** WAV (`<timestamp>.wav`)
+- **Sync:** Timestamps are aligned at the start of each capture
+
+→ See [Synchronization of Captures](Data-Collection) for the synchronization mechanism.
+
+---
+
+## 3. Data Organization
+
 ```
-- Timestamp: Unix timestamp marking the capture time.
+data_capture/
+├── csi/                          # Raw CSI CSV files
+│   └── csi_data_<timestamp>.csv
+├── audio/                        # Raw audio WAV files
+│   └── <timestamp>.wav
+├── csi_amplitude/                # Amplitude-only matrices (.csv)
+├── csi_phase/                    # Phase-only matrices (.csv)
+├── csi_combined/                 # Combined amplitude+phase matrices (.csv)
+├── csi_plot/                     # Generated CSI heatmap images
+└── audio_matrix/                 # Resampled audio matrices (.csv)
+```
 
-- RSSI: Signal strength, useful as an indicator of distance and environment characteristics.
-
-- Channel & Bandwidth: Frequency and bandwidth information affecting CSI quality.
-
-- Amplitude & Phase Data: Each subcarrier’s amplitude and phase measurements, useful for detecting spatial-temporal variations in Wi-Fi signals caused by activity.
-
-
-
-#### 2. Audio Data Format
-
-**WAV File Structure:**
-
-Audio data is saved in WAV files. Each activity session corresponds to a unique audio file, with the sampling rate recorded in the metadata.
-
-File naming convention aligns with CSI data, e.g., activity_timestamp.wav, to facilitate easy cross-referencing.
-
-
-
-#### 3. Metadata
-
-Environment Conditions: Store information about room layout, distance to Wi-Fi devices, and obstacles in a metadata.json file.
-
-Capture Details: Include session duration, sampling rates, and device specifications to standardize data collection across different setups.
-
-
+Each data session produces a **paired** CSI + audio file with the same timestamp in the filename.
 
 ---
 
-## Activity Labels
+## 4. Activity Labels
 
-Each activity sample is assigned a unique label corresponding to the type of activity. Labels serve as ground truth for supervised model training.
+Activities are assigned **one-hot encoded** labels for supervised training:
 
-**One-Hot Encoding:** Activities are encoded as vectors. For example, if there are three activities (walking, running, sitting):
+| Activity | Label Vector |
+|----------|-------------|
+| Walking | `[1, 0, 0, 0, 0]` |
+| Running | `[0, 1, 0, 0, 0]` |
+| Sitting | `[0, 0, 1, 0, 0]` |
+| Standing | `[0, 0, 0, 1, 0]` |
+| Falling | `[0, 0, 0, 0, 1]` |
 
-Walking: [1, 0, 0]
-Running: [0, 1, 0]
-Sitting: [0, 0, 1]
-
-Labeling During Capture: Labels are assigned in real-time, where each session begins with a specific activity. Ensure that activities are separated by short breaks to avoid data contamination.
-
-
+Labels are assigned at session level during capture. The session type is noted in a metadata file or in the filename convention used during capture.
 
 ---
 
-## Data Augmentation
+## 5. Data Format
 
-To increase the model’s robustness and improve generalization, data augmentation techniques are applied to both CSI and audio data.
+### CSI CSV
 
-#### 1. CSI Data Augmentation:
+```
+Timestamp, RSSI, Channel, Bandwidth, MCS, Amplitude_Subcarrier_1, ..., Phase_Subcarrier_1, ...
+1632575235, -55, 6, 20, 2, 0.17, 0.18, ..., 0.05, -0.02, ...
+```
 
-Noise Injection: Add small Gaussian noise to amplitude or phase values to mimic environmental variations:
+### Audio WAV
 
-$$
-X' = X + \mathcal{N}(0, \sigma^2)
-$$
-Subcarrier Permutations: Randomly permute subcarrier data to introduce diversity without affecting overall activity patterns.
+Standard PCM WAV, mono, 16-bit, recorded at native microphone rate (16–44.1 kHz).
 
+→ See [Data Format](Data-Format) for full field descriptions and parsing examples.
 
-#### 2. Audio Data Augmentation:
+---
 
-Time Stretching: Alter the speed of audio data without affecting pitch. For example, stretching by 1.1x or 0.9x to simulate variations.
+## 6. Data Augmentation
 
-Pitch Shifting: Change the pitch up or down slightly to add variation.
+To increase model robustness and reduce overfitting, both CSI and audio data are augmented before training.
 
-Background Noise Addition: Add low-level white noise to audio samples, emulating real-world environments.
+### CSI Augmentation
 
+**Noise Injection:**
+Gaussian noise is added to amplitude or phase values to simulate environmental variations:
 
-#### 3. Synchronized Augmentation:
+$$X' = X + \mathcal{N}(0, \sigma^2)$$
 
-Ensure that CSI and audio augmentations are synchronized (e.g., applying noise injection to both) to maintain the relationship between modalities.
+```python
+sigma = 0.01
+X_augmented = X + np.random.normal(0, sigma, X.shape)
+```
+
+**Subcarrier Permutations:**
+Random permutation of subcarrier order to introduce diversity without altering overall activity patterns.
+
+### Audio Augmentation
+
+| Technique | Description |
+|-----------|-------------|
+| **Time stretching** | Alter playback speed (0.9× to 1.1×) without affecting pitch |
+| **Pitch shifting** | Shift pitch ±2 semitones |
+| **Background noise** | Add low-level white noise to simulate real environments |
+
+```python
+import librosa
+y, sr = librosa.load("audio.wav")
+y_stretched = librosa.effects.time_stretch(y, rate=1.1)
+y_shifted   = librosa.effects.pitch_shift(y, sr=sr, n_steps=2)
+```
+
+### Synchronized Augmentation
+
+When augmenting multi-modal data, CSI and audio augmentations are applied consistently to preserve their temporal relationship:
+
+```python
+# Apply the same random noise scale to both modalities
+seed = np.random.randint(0, 10000)
+np.random.seed(seed)
+csi_aug = csi + np.random.normal(0, sigma, csi.shape)
+np.random.seed(seed)
+audio_aug = audio + np.random.normal(0, sigma * 0.01, audio.shape)
+```
+
+---
+
+→ See [Data Processing Pipeline](Data-Processing-Pipeline) for how raw data is transformed into model inputs.
+→ See [Training](Training) for how augmented data is used during model training.

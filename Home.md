@@ -1,149 +1,169 @@
-Welcome to the Wifi-CSI-Based-Activity-Recognition wiki!
+# WiFi-CSI-Based Activity Recognition — Wiki
 
-Wi-Fi Channel State Information (CSI) provides a non-intrusive method for human activity recognition (HAR) by analyzing the variations in Wi-Fi signals due to movement. This project integrates deep learning techniques, including Generative Adversarial Networks (GANs) to enhance recognition accuracy through feature extraction and classification.
-
-- **Introduction to HAR**
-    - Define Human Activity Recognition (HAR) and its applications.
-    - Explain the significance of using WiFi Channel State Information (CSI) for non-intrusive monitoring.
-    - Discuss privacy implications of traditional vision-based HAR and why WiFi-CSI provides an alternative.
-
-- **Project Goals**
-    - Describe the goal of recognizing activities like walking, sitting, standing, etc., with WiFi-CSI.
-    - Briefly mention the GAN model that will process CSI data and recognize patterns associated with different activities.
-
-- **Technology Stack**
-    - Mention technologies used, such as Python, Raspberry Pi, ESP32, and libraries like CSIKit for data handling and TensorFlow/Pytorch for model training.
-
-Related files:
-- [[Key Features]]
-- [[ESP32 Configuration]]
-- [[Methodology]]
-- [[Dataset]]
-- [[Usage]]
-- [[Results]]
-- [[References]]
-
-This project focuses on using WiFi Channel State Information (CSI) to recognize human activities without the privacy concerns associated with camera-based methods. Using the ubiquity of WiFi devices, we aim to develop a non-intrusive monitoring system that collects CSI data for various human activities, processes it, and uses these inputs in a Generative Adversarial Network (GAN) for activity recognition.
+Welcome to the project wiki. Wi-Fi Channel State Information (CSI) provides a non-intrusive method for **Human Activity Recognition (HAR)** by analyzing variations in Wi-Fi signals due to movement. This project integrates deep learning techniques, including **Generative Adversarial Networks (GANs)** and a **Transformer**, to enhance recognition accuracy through feature extraction and classification.
 
 <div align="center">
-  <img src="data_capture/csi_plot/csi_data_2024-09-25_22-01-04.590_amp_all_subcarriers.png?raw=true" width="45%" alt="Time-series plot of captured CSI for activity recognition">
-  <img src="data_capture/csi_plot/csi_data_2024-09-25_16-27-42.805_heatmap.png?raw=true" width="45%" alt="Heatmap of captured CSI for activity recognition">
+  <img src="https://raw.githubusercontent.com/Cryio/Wifi-CSI-Based-Activity-Recognition/main/data_capture/csi_plot/csi_data_2024-09-25_22-01-04.590_amp_all_subcarriers.png" width="45%" alt="CSI amplitude time-series — all subcarriers">
+  <img src="https://raw.githubusercontent.com/Cryio/Wifi-CSI-Based-Activity-Recognition/main/data_capture/csi_plot/csi_data_2024-09-25_16-27-42.805_heatmap.png" width="45%" alt="CSI amplitude + phase heatmap">
 </div>
 <div align="center">
-  <img src="data_capture/audio_plot/2024-09-25_22-01-04.590_spectrogram.png?raw=true" width="45%" alt="Mel-Spectrogram of captured audio for activity recognition">
-  <img src="data_capture/audio_plot/2024-09-25_22-01-04.590_time_series.png?raw=true" width="45%" alt="Time-series of resampled and captured audio for activity recognition">
+  <em>Left: CSI amplitude time-series (all subcarriers). Right: Combined amplitude/phase heatmap.</em>
 </div>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/Cryio/Wifi-CSI-Based-Activity-Recognition/main/data_capture/audio_plot/2024-09-25_22-01-04.590_spectrogram.png" width="45%" alt="Mel-spectrogram of synchronized audio">
+  <img src="https://raw.githubusercontent.com/Cryio/Wifi-CSI-Based-Activity-Recognition/main/data_capture/audio_plot/2024-09-25_22-01-04.590_time_series.png" width="45%" alt="Audio time-series">
+</div>
+<div align="center">
+  <em>Left: Mel-spectrogram of synchronized audio capture. Right: Audio time-series.</em>
+</div>
+
+---
 
 ## Overview
 
-The Internet of Things (IoT) has significantly advanced Human Activity Recognition (HAR), especially in smart home environments. Traditionally, vision-based methods such as cameras have raised privacy concerns when used for continuous monitoring. This project bypasses these concerns by leveraging **WiFi Channel State Information (CSI)** to monitor and classify human activities.
+The Internet of Things (IoT) has significantly advanced Human Activity Recognition (HAR), especially in smart home environments. Traditionally, vision-based methods such as cameras raise privacy concerns when used for continuous monitoring. This project bypasses these concerns by leveraging **WiFi Channel State Information (CSI)** to monitor and classify human activities.
 
-The system works by capturing and processing CSI and audio data from WiFi devices (e.g., Raspberry Pi or ESP32), converting this data into an appropriate format for deep learning models.
+The system works by capturing and processing CSI and audio data from WiFi devices (ESP32 via USB serial), converting this data into an appropriate format for deep learning models.
 
 ---
 
 ## Key Features
 
-- **Non-Intrusive Monitoring**: Utilizes CSI data from everyday WiFi devices for activity recognition.
-- **IoT Device Support**: Data collection is done via **Raspberry Pi 4** and/or **ESP32**, which ensures compatibility with affordable IoT devices.
-- **Deep Learning Integration**: The CSI data is converted into images such as **amplitude/phase heatmaps** or **mel-spectrograms** for input into a **2D Convolutional Neural Network (CNN)**.
-- **Multi-Modal Data Fusion**: Optionally combines **audio data** with CSI information for improved recognition accuracy.
+- **Non-Intrusive Monitoring** — Uses CSI from everyday WiFi devices; no cameras, no wearables.
+- **IoT Device Support** — Data collection via **ESP32** (affordable, widely available), with Raspberry Pi support.
+- **Deep Learning Integration** — CSI converted into amplitude/phase heatmaps; audio into mel-spectrograms; both fed into deep learning models.
+- **Multi-Modal Data Fusion** — Combines audio data with CSI for improved recognition accuracy.
+- **Multiple Model Architectures** — Transformer (CSI→Audio), WGAN-GP, and 2D CNN available.
+
+→ See [Key Features](Key-Features) for detailed explanations.
 
 ---
 
-## Methodology
+## Quick Navigation
 
-### 1. **CSI Data Collection**
+| Topic | Description |
+|-------|-------------|
+| [Key Features](Key-Features) | Privacy, IoT compatibility, deep learning, and multi-modal fusion |
+| [Hardware Setup](Hardware-Setup) | ESP32 wiring, ESP-IDF, CSI toolkit, firmware flashing |
+| [Flashing Firmware](Flashing-Firmware) | Step-by-step firmware flash with ESP-IDF and CSI toolkit |
+| [Detecting ESP32 on Linux](Detecting-ESP32-on-Linux) | USB drivers, serial port, permission fixes |
+| [Software Installation](Software-Installation) | Python dependencies, ESP-IDF, environment setup |
+| [Data Collection](Data-Collection) | Synchronized CSI + audio capture |
+| [Data Format](Data-Format) | CSI packet structure, CSV format, parsing guide |
+| [Data Processing Pipeline](Data-Processing-Pipeline) | Raw CSV → matrices → plots → model input |
+| [Dataset](Dataset) | Dataset structure, activity labels, augmentation |
+| [Amplitude-Phase Heatmap](Amplitude-Phase-Heatmap) | How CSI heatmaps are generated and used |
+| [Mel-Spectrogram](Mel-Spectrogram) | How audio spectrograms are generated and used |
+| [Model Architecture](Model-Architecture) | Transformer, WGAN-GP, CNN, and WaveNet details |
+| [Training](Training) | Training the GAN and Transformer models |
+| [Inference](Inference) | Generating audio / classifying activities from new CSI |
+| [Results](Results) | Performance metrics, challenges, and improvements |
+| [References](References) | Academic papers referenced in this project |
+| [Troubleshooting](Troubleshooting) | Common errors and fixes |
 
-We use an ESP32 device to capture CSI data over a WiFi network. The collected data includes amplitude and phase information from the WiFi signals, which is processed and transformed into time-series representations.
+---
 
-The `CSICapture` class handles real-time data collection from the ESP32 or other devices, saving this data to CSV files. For example, a typical capture session saves the CSI data like:
+## Methodology Summary
 
-```csv
-CSI_DATA, PA, MAC, RSSI, Rate, Sig_Mode, MCS, Bandwidth, Smoothing, ..., Timestamp
+### 1. CSI Data Collection
+ESP32 captures CSI over a WiFi network. Amplitude and phase per subcarrier are written to CSV over serial at 1 Mbaud.
+→ [Data Collection](Data-Collection) | [Data Format](Data-Format)
+
+### 2. Audio Data Collection
+Microphone records in parallel using PyAudio (44,100 Hz, 10 seconds). Both streams share a timestamp.
+→ [Data Collection](Data-Collection)
+
+### 3. Data Processing
+- **Amplitude/Phase Heatmaps** from CSI → [Amplitude-Phase Heatmap](Amplitude-Phase-Heatmap)
+- **Mel-Spectrograms** from audio → [Mel-Spectrogram](Mel-Spectrogram)
+- Subcarrier filtering → top-8 selection → window analysis
+
+### 4. Model Training
+A GAN processes CSI-derived images and audio spectrograms. A Transformer learns to translate CSI directly into audio.
+→ [Model Architecture](Model-Architecture) | [Training](Training)
+
+### 5. Synchronization
+Shared timestamp in filenames ensures CSI and audio are always aligned.
+→ [Data Collection](Data-Collection)
+
+---
+
+## System Overview
+
+```
+ESP32 (CSI via serial @ 1 Mbaud)
+        │
+        ▼
+record_both.py ──────────────── Microphone (PyAudio)
+        │                               │
+  csi/*.csv                       audio/*.wav
+        │                               │
+  csi_to_matrix.py             wav_to_matrix.py
+        │                               │
+ csi_amplitude/              audio_matrix/
+ csi_phase/                        │
+ csi_combined/                     │
+        │                           │
+ high_filter.py              audio_plot.py
+        │                           │
+ select_top_subcarriers.py          │
+        │                           │
+ csi/top_csi_filtered/         audio_plot/
+        │                           │
+        └───────────┬───────────────┘
+                    │
+           cross-correlation.py
+           model.py        (Transformer: CSI → Audio)
+           train_gan.py    (WGAN-GP)
+           CNN_model.py    (CSI heatmap + Audio spectrogram → activity class)
 ```
 
-This information is then parsed and used for feature extraction.
+---
 
-<div align="center">
-  <img src="data_capture/csi_plot/csi_data_2024-09-25_22-01-04.590_amp_all_subcarriers.png?raw=true" width="45%" alt="Time-series plot of captured CSI for activity recognition">
-  <img src="data_capture/csi_plot/csi_data_2024-09-25_16-27-42.805_heatmap.png?raw=true" width="45%" alt="Heatmap of captured CSI for activity recognition">
-</div>
+## Hardware Requirements
 
-<div align="center">
-  <p>
-    <em>Figure 1a: Time-series plot of captured CSI for activity recognition. (left) | Figure 2a: Heatmap of captured CSI for activity recognition. (right).</em>
-  </p>
-</div>
-
-### 2. **Audio Data Collection**
-
-Alongside CSI data, we capture audio recordings corresponding to human activities. The `AudioCapture` class ensures synchronized collection with the CSI data, as shown below:
-
-<div align="center">
-  <img src="data_capture/audio_plot/2024-09-25_22-01-04.590_spectrogram.png?raw=true" width="45%" alt="Mel-Spectrogram of captured audio for activity recognition">
-  <img src="data_capture/audio_plot/2024-09-25_22-01-04.590_time_series.png?raw=true" width="45%" alt="Time-series of resampled and captured audio for activity recognition">
-</div>
-
-<div align="center">
-  <img src="data_capture/audio_plot/2024-09-25_16-27-42.805_spectrogram.png" width="45%" alt="Mel-Spectrogram of captured audio for activity recognition">
-  <img src="data_capture/audio_plot/2024-09-25_16-27-42.805_time_series.png?raw=true" width="45%" alt="Time-series of resampled and captured audio for activity recognition">
-</div>
-
-<div align="center">
-  <p>
-    <em>Figure 1a & 1b: Mel-Spectrogram of captured audio for activity recognition (left) | Figure 2a & 2b: Time-series of resampled and captured audio for activity recognition (right).</em>
-  </p>
-</div>
-
-Audio data is processed to extract features like **Mel-Spectrograms** for input into the 2D CNN, providing complementary information to the CSI data.
-
-### 3. **Data Processing**
-
-- **Amplitude/Phase Heatmap**: The raw CSI data is transformed into visual representations that highlight changes in signal properties over time.
-- **Mel-Spectrogram (for audio data)**: Extracts time-frequency information, showing frequency patterns in the sound corresponding to various activities.
-  
-  The following image is an example of a generated **mel-spectrogram**:
-
-  ![Mel-Spectrogram](data_capture/audio_plot/2024-10-27_20-06-08.714_spectrogram.png)
-  *Figure 3: Sample Mel-Spectrogram generated from recorded audio for HAR.*
-
-### 4. **Model Training**
-
-We employ a **Generative Adversarial Network (GAN)** to process CSI-derived images and audio spectrograms. The network classifies human activities by analyzing the spatio-temporal structure of CSI and the frequency patterns in audio.
-
-### 5. **Synchronization of Captures**
-
-The synchronized collection of CSI and audio data ensures that both types of information correspond to the same activity. Timestamping is key to ensure that both the CSI and audio streams are aligned, as demonstrated in the capturing code provided in this repository.
+| Component | Details |
+|-----------|---------|
+| ESP32 dev board | Any board with CP210x, CH340, or FTDI USB-to-serial chip |
+| Host computer | Linux recommended (Raspberry Pi 4 or desktop); Windows WSL also works |
+| Microphone | Any PyAudio-compatible device (USB or built-in) |
+| USB cable | **Data-capable** USB cable (not charge-only) |
+| WiFi router | Standard 2.4 GHz router as transmitter |
 
 ---
 
-## Dataset
+## Technology Stack
 
-The dataset comprises synchronized **CSI** and **audio** captures for various human activities. Each activity is recorded with corresponding CSI and audio data, and the data is transformed into images used as inputs to the CNN.
-
----
-
-## Usage
-
-To run the project:
-
-1. **Set up the data capture environment** using a Raspberry Pi or ESP32 device.
-2. **Run the synchronized CSI and audio capturing scripts** to collect the data for the activity you wish to recognize.
-3. **Convert the captured data into heatmaps or mel-spectrograms** using the provided code.
-4. **Train the 2D CNN** with the generated data images for human activity recognition.
+| Layer | Technology |
+|-------|-----------|
+| Firmware | ESP-IDF v4.3 + ESP32 CSI Toolkit |
+| Serial capture | Python `pyserial` |
+| Audio capture | Python `pyaudio` |
+| Signal processing | `numpy`, `scipy`, `librosa` |
+| Deep learning | PyTorch (Transformer, WGAN-GP) + TensorFlow/Keras (CNN) |
+| Visualization | `matplotlib`, `seaborn` |
 
 ---
 
-## Results (Ongoing Work)
+## Project Structure
 
-- The project is currently in progress, and the initial results show promising recognition of activities such as **walking**, **sitting**, and **standing** using a combination of CSI and audio data.
-- **Accuracy and F1 Score** metrics will be updated as the training progresses on the full dataset.
-  
+```
+├── data_capture/           ← Active pipeline (capture → process → train → infer)
+├── SVM and CNN models/     ← Earlier model experiments, WaveNet GAN, SVM
+├── April/                  ← Initial prototypes (CSIKit, MFCC, live plotting)
+├── Data log/               ← Hardware setup notes, nexmon install logs
+├── Refrences/              ← Academic PDFs
+├── Wiki/                   ← This wiki
+├── discriminator.pth       ← Pre-trained WGAN-GP discriminator weights
+├── generator.pth           ← Pre-trained WGAN-GP generator weights
+└── README.md
+```
+
 ---
 
-## References
+## Results (Ongoing)
 
-1. [Yet_to_add]()
+The project is currently in progress. Initial results show promising recognition of activities (walking, sitting, standing) using a combination of CSI and audio data. Accuracy and F1 Score metrics will be updated as training progresses on the full dataset.
 
----
+→ [Results](Results) for full details and performance metrics.

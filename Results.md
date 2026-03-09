@@ -1,105 +1,127 @@
+# Results
+
+This page documents the current performance findings, evaluation metrics, known challenges, and planned improvements for the WiFi-CSI HAR system.
+
+---
+
 ## Current Findings
 
-#### 1. Initial Results
+### Initial Results
 
-After training the CNN model on the combined CSI and audio data, the initial results show the following activity classification performance:
+After training the CNN model on combined CSI and audio data, the initial activity classification performance is:
 
-- Accuracy: The overall accuracy on the test set is around 'x'%.
+| Metric | Value |
+|--------|-------|
+| Overall Accuracy | TBD (results pending full dataset) |
+| Average F1 Score | TBD |
 
-- F1 Score: The average F1 score across all activity classes is "x".
+**Class-wise performance:**
 
-- Class-wise Performance:
-	
-	- Walking: x%
-	
-	- Standing: x%
-	
-	- Sitting: x%
-	
-	- Falling: x%
+| Activity | Accuracy |
+|----------|----------|
+| Walking | TBD |
+| Running | TBD |
+| Sitting | TBD |
+| Standing | TBD |
+| Falling | TBD |
 
-#### 2. Performance Insights
+> **Note:** Results are pending completion of the full structured dataset collection. Placeholder values will be replaced once test set evaluation is complete.
 
-The combination of CSI and audio data provides better classification performance than using CSI data alone, especially in distinguishing more dynamic activities like walking and falling.
+### Performance Insights
 
-Data fusion across multiple sensors offers a more comprehensive feature set for the model to work with, enhancing overall recognition accuracy.
-
+- **Multi-modal fusion outperforms CSI-only** — combining CSI amplitude/phase features with audio mel-spectrograms provides better classification, especially for dynamic activities (walking, falling)
+- **Top-8 subcarrier selection** reduces feature dimensionality while retaining the most informative signal components
+- **WGAN-GP data augmentation** expands the training set and improves generalization to unseen environments
 
 ---
 
 ## Performance Metrics
 
-To evaluate the model's effectiveness, the following performance metrics are used:
+### Accuracy
 
-#### 1. Accuracy
+$$\text{Accuracy} = \frac{\text{Number of correct predictions}}{\text{Total number of samples}} \times 100\%$$
 
-Accuracy measures the percentage of correctly classified activities out of the total number of samples:
+### Precision
 
-$$\text{Accuracy} = \frac{\text{Number of correct predictions}}{\text{Total number of samples}} \times 100$$
+$$\text{Precision} = \frac{TP}{TP + FP}$$
 
-#### 2. Precision
+### Recall
 
-Precision indicates how many of the predicted positive activities were actually positive. It is especially useful in cases where false positives are costly:
+$$\text{Recall} = \frac{TP}{TP + FN}$$
 
-$$\text{Precision} = \frac{\text{True Positives}}{\text{True Positives} + \text{False Positives}}$$
-
-#### 3. Recall
-
-Recall measures the model’s ability to correctly detect all relevant activities:
-
-$$\text{Recall} = \frac{\text{True Positives}}{\text{True Positives} + \text{False Negatives}}$$
-
-#### 4. F1 Score
-
-The F1 score is the harmonic mean of precision and recall. It provides a balanced metric, especially when dealing with imbalanced data:
+### F1 Score
 
 $$\text{F1 Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}$$
 
-#### 5. Confusion Matrix
+### Confusion Matrix
 
-A confusion matrix visually represents the number of true positive, false positive, true negative, and false negative predictions. It is particularly helpful for analyzing which activities are being confused with each other.
+A confusion matrix shows the breakdown of true positives, false positives, true negatives, and false negatives for each activity class. It is particularly useful for identifying which activity pairs are most often confused.
 
+```python
+from sklearn.metrics import confusion_matrix, classification_report
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+cm = confusion_matrix(y_true, y_pred)
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
+            xticklabels=class_names, yticklabels=class_names)
+plt.xlabel("Predicted")
+plt.ylabel("True")
+plt.title("Confusion Matrix")
+plt.tight_layout()
+plt.savefig("confusion_matrix.png", dpi=150)
+```
+
+### Model Comparison
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/Cryio/Wifi-CSI-Based-Activity-Recognition/main/SVM%20and%20CNN%20models/output/csi_aware_comparison.png" width="80%" alt="CSI-aware model comparison">
+  <br><em>Model comparison: CSI-aware approaches vs baseline</em>
+</div>
 
 ---
 
 ## Challenges and Limitations
 
-Several challenges were encountered during data collection and model training, which impacted the system's overall performance:
+### 1. Wi-Fi Signal Interference
 
-#### 1. Interference in Wi-Fi Signals
+- Walls, other wireless devices, and moving objects create multipath interference in CSI data
+- Signal strength fluctuations reduce data reliability in real-time applications
+- **Mitigation:** Bandpass filtering (0.1–15 Hz) removes high-frequency noise while preserving motion-related components
 
-External factors like walls, other wireless devices, and human interference affect the Wi-Fi signals, leading to variations in the CSI data.
+### 2. Data Imbalance
 
-Signal strength fluctuations can reduce the reliability of the data, especially in real-time applications.
+- Some activities (walking, standing) are more frequently captured than others (falling)
+- Class imbalance biases the model toward over-represented activities
+- **Mitigation:** WGAN-GP synthetic data generation; class-weighted loss functions
 
+### 3. Synchronization Issues
 
-#### 2. Data Imbalance
+- CSI (100 Hz) and audio (16–44.1 kHz) operate at very different sample rates
+- Even slight timestamp drift causes misalignment that degrades fusion quality
+- **Mitigation:** Shared timestamp at capture start; linear interpolation to align lengths during training
 
-Some activities, such as walking and standing, were more frequently captured, leading to class imbalance.
+### 4. Environment Sensitivity
 
-This resulted in the model being biased towards activities with more training data.
-
-
-#### 3. Synchronization Issues
-
-CSI and audio data need to be synchronized perfectly to achieve optimal results. Even slight desynchronization can affect the data fusion process, leading to incorrect classifications.
-
-
-#### 4. Environment Sensitivity
-
-The results were found to be sensitive to changes in the environment (e.g., room size, layout, number of people), which suggests that more generalized models are required to work across different settings.
-
-
+- Model performance varies significantly across different rooms, furniture layouts, and number of occupants
+- A model trained in one environment may fail to generalize to another
+- **Mitigation:** Diverse recording environments during data collection; domain adaptation techniques
 
 ---
 
-## Improvements
+## Planned Improvements
 
-1. Handling Wi-Fi Signal Interference
+| Improvement | Description |
+|-------------|-------------|
+| Interference mitigation | Kalman filtering or advanced noise reduction for real-time CSI smoothing |
+| Domain adaptation | Transfer learning to generalize across environments |
+| Online learning | Incremental model updates as new data is collected |
+| Expanded dataset | More activities, more sessions, more environments |
+| Real-time inference | Optimize model for low-latency on-device inference |
+| Cross-validation | K-fold cross-validation for more reliable accuracy estimates |
 
-Implementing interference mitigation techniques, such as signal filtering or noise reduction algorithms, could improve the quality of CSI data captured in real-time applications.
+---
 
-
-2. Data Augmentation
-
-Applying data augmentation techniques (e.g., rotation, time-warping) could help mitigate the problem of data imbalance and enhance model generalization across different environments.
+→ See [Training](Training) for model training details and hyperparameters.
+→ See [Inference](Inference) for real-time classification usage.
+→ See [Dataset](Dataset) for data collection and augmentation details.
