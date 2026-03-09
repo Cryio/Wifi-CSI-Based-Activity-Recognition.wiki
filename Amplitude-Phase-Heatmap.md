@@ -1,5 +1,3 @@
-# Amplitude-Phase Heatmap
-
 CSI amplitude and phase heatmaps are the main visual representation of channel state information used in this project. They're generated from raw CSI data and used as image inputs to the CNN classifier.
 
 ## CSI Heatmaps
