@@ -3,7 +3,7 @@ Academic papers, tools, and resources that informed the design and implementatio
 ## This Project's Paper
 
 **Rai, M. et al.** — *BeatWave: WiFi CSI-Based Human Activity Recognition with Multi-Modal Audio Correlation* (COMSNETS 2024, Submission M-2633)
-[Download PDF](https://github.com/Cryio/Wifi-CSI-Based-Activity-Recognition/raw/main/m2633-rai%20final.pdf)
+(https://github.com/Cryio/Wifi-CSI-Based-Activity-Recognition/raw/main/m2633-rai%20final.pdf)
 
 ## Primary References
 
