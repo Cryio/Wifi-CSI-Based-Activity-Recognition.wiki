@@ -85,8 +85,5 @@ Academic papers, tools, and resources that informed the design and implementatio
 | **SciPy** | Bandpass filtering for CSI | [scipy.org](https://www.scipy.org) |
 | **scikit-learn** | Preprocessing, metrics, cross-validation | [scikit-learn.org](https://scikit-learn.org) |
 
-### Conference Papers
-
-See references 1–9 above for COMSNETS 2024 and other peer-reviewed references on wearable-free HAR systems.
 
 → [Back to Home](Home)
