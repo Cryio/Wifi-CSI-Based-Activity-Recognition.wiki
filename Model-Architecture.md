@@ -1,5 +1,3 @@
-# Model Architecture
-
 Four models have been developed across the project's history. They share the same data sources but approach the CSI–audio relationship differently.
 
 ## Overview
