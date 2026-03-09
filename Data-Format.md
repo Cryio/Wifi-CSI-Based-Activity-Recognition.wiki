@@ -1,5 +1,3 @@
-# Data Format
-
 Each `CSI_DATA` line produced by the ESP32 is a comma-separated record. This page describes the column structure and how to parse the data in Python.
 
 ## CSI Packet Structure
