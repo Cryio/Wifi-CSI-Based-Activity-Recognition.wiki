@@ -22,7 +22,7 @@ Welcome to the project wiki. Wi-Fi Channel State Information (CSI) provides a no
 
 This project is documented in the following paper:
 
-> **Rai, M. et al.** — *BeatWave: WiFi CSI-Based Human Activity Recognition with Multi-Modal Audio Correlation* (Submission M-2633) — [PDF](m2633-rai final.pdf)
+> **Rai, M. et al.** — *BeatWave: WiFi CSI-Based Human Activity Recognition with Multi-Modal Audio Correlation* (Submission M-2633) — [Download PDF](https://github.com/Cryio/Wifi-CSI-Based-Activity-Recognition/raw/main/m2633-rai%20final.pdf)
 
 ## Overview
 
