@@ -13,8 +13,8 @@ python3 model.py
 
 ### What it does
 
-1. Scans `csi_data/data/csi/` for top-8 filtered CSI CSVs
-2. Pairs each with its matching audio file from `csi_data/data/audio/` by timestamp
+1. Scans `CSI_DIR` for top-8 filtered CSI CSVs (update the `CSI_DIR` and `AUDIO_DIR` constants at the top of `model.py` to point to your data, e.g. `data_capture/csi/top_csi_filtered/`)
+2. Pairs each with its matching audio file from `AUDIO_DIR` by timestamp
 3. Trains a `CSIToAudioTransformer` for 30 epochs with:
    - Mixed precision training (`torch.cuda.amp`)
    - Gradient clipping at 1.0
@@ -74,7 +74,7 @@ python3 train_gan.py
 
 ```python
 class Generator(nn.Module):
-    def __init__(self, latent_dim=128, csi_channels=1):
+    def __init__(self, latent_dim=100, csi_channels=1):
         self.fc = nn.Linear(latent_dim + 400, 256 * 100)
         self.conv_layers = nn.Sequential(
             nn.ConvTranspose1d(256, 128, kernel_size=4, stride=2, padding=1),
@@ -107,7 +107,7 @@ audio_normalized = np.clip(audio_interpolated * 2 - 1, -1.0, 1.0)
 
 | Hyperparameter | Value | Description |
 |---------------|-------|-------------|
-| `latent_dim` | 128 | Noise vector size |
+| `latent_dim` | 100 | Noise vector size |
 | `batch_size` | 64 | Samples per batch |
 | `learning_rate` | 0.0002 | Adam optimizer LR |
 | `beta1/beta2` | 0.9/0.999 | Adam momentum terms |

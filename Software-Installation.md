@@ -22,7 +22,7 @@ venv\Scripts\activate
 
 There are two `requirements` files in the project:
 
-### Root `requirments.txt` (minimal — serial capture only)
+### Root `requirments.txt` (minimal — serial capture only, note: filename has a typo on disk)
 
 ```
 pyaudio

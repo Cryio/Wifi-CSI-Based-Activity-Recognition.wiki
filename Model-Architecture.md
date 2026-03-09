@@ -245,4 +245,4 @@ Where `c` is the CSI conditioning signal.
 | Input | Top-8 CSI subcarriers + WAV | Top-8 CSI subcarriers | CSI heatmap + audio spectrogram images | CSI subcarriers + audio |
 | Output | Audio waveform | Audio window | Activity class | Audio waveform |
 | Framework | PyTorch | PyTorch | TensorFlow/Keras | PyTorch |
-| Status | Primary model | Checkpoint saved | Experimental | Earlier iteration |
+| Status | Primary model | Checkpoint saved | Requires labelled data | Earlier iteration |

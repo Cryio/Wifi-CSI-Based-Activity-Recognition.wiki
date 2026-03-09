@@ -141,15 +141,15 @@ record_both.py ──────────────── Microphone (PyAu
 ├── SVM and CNN models/     ← Earlier model experiments, WaveNet GAN, SVM
 ├── April/                  ← Initial prototypes (CSIKit, MFCC, live plotting)
 ├── Data log/               ← Hardware setup notes, nexmon install logs
-├── Refrences/              ← Academic PDFs
+├── Refrences/              ← Academic PDFs (folder name reflects on-disk spelling)
 ├── Wiki/                   ← This wiki
 ├── discriminator.pth       ← Pre-trained WGAN-GP discriminator weights
 ├── generator.pth           ← Pre-trained WGAN-GP generator weights
 └── README.md
 ```
 
-## Results (Ongoing)
+## Results
 
-The project is currently in progress. Initial results show promising recognition of activities (walking, sitting, standing) using a combination of CSI and audio data. Accuracy and F1 Score metrics will be updated as training progresses on the full dataset.
+Initial experiments show promising recognition of activities (walking, running, sitting, standing, falling) using combined CSI and audio data. Multi-modal fusion outperforms CSI-only approaches, particularly for dynamic activities. Accuracy and F1 Score metrics are pending completion of the full structured dataset collection.
 
-→ [Results](Results) for full details and performance metrics.
+→ [Results](Results) for full details, performance metrics, and planned improvements.

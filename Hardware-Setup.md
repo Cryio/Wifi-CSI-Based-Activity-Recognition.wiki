@@ -162,7 +162,7 @@ Each line from the ESP32 looks like:
 CSI_DATA,<PA>,<MAC>,<RSSI>,<rate>,<sig_mode>,<mcs>,<bandwidth>,<smoothing>,<not_sounding>,<aggregation>,<stbc>,<fec_coding>,<sgi>,<noise_floor>,<ampdu_cnt>,<channel>,<secondary_channel>,<local_timestamp>,<ant>,<sig_len>,<rx_state>,<real_time_set>,<real_timestamp>,<len>,[<CSI values>]
 ```
 
-The 26 CSV columns captured by `record_both.py` are:
+The 27 CSV columns captured by `record_both.py` are:
 
 | Column | Field | Description |
 |--------|-------|-------------|
