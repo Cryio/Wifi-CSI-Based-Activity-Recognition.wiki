@@ -1,5 +1,3 @@
-# Data Collection
-
 Capture sessions produce two time-aligned files: a CSI CSV from the ESP32 and a WAV from the microphone. Both share an identical timestamp in their filename, which the rest of the pipeline uses to pair them.
 
 ## Overview
