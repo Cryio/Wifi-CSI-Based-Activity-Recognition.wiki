@@ -1,5 +1,3 @@
-# Training
-
 ## Prerequisites
 
 Before training, complete Steps 1–4 of the [Data Processing Pipeline](Data-Processing-Pipeline) (CSI matrices, audio matrices, filtering, top-8 selection) and confirm that `data_capture/csi/top_csi_filtered/` and `data_capture/audio_matrix/` are populated. PyTorch must also be installed (see [Software Installation](Software-Installation)).
