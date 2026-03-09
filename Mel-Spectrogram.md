@@ -1,5 +1,3 @@
-# Mel-Spectrogram
-
 Audio captures are converted to mel-spectrograms before being passed to the CNN classifier. The mel scale is a perceptual frequency scale that roughly matches how humans hear pitch differences — equal intervals on the mel axis sound equally spaced in pitch, unlike linear frequency. Applying it to a Short-Time Fourier Transform (STFT) gives a 2D image where the x-axis is time, the y-axis is frequency (on the mel scale), and colour encodes energy in dB.
 
 Human activities produce characteristic acoustic textures in these images. Footsteps create rhythmic bursts of low-frequency energy; chair movement produces sharp broadband spikes; sustained sitting is largely quiet.
