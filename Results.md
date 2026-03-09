@@ -1,6 +1,6 @@
 # Results
 
-This page documents the current performance findings, evaluation metrics, known challenges, and planned improvements for the WiFi-CSI HAR system.
+Performance metrics, known challenges, and planned improvements.
 
 ---
 
@@ -81,7 +81,7 @@ plt.savefig("confusion_matrix.png", dpi=150)
 
 ---
 
-## Challenges and Limitations
+### Challenges and Limitations
 
 ### 1. Wi-Fi Signal Interference
 
@@ -109,7 +109,7 @@ plt.savefig("confusion_matrix.png", dpi=150)
 
 ---
 
-## Planned Improvements
+### Planned Improvements
 
 | Improvement | Description |
 |-------------|-------------|

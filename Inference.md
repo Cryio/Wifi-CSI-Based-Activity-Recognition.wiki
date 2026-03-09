@@ -1,6 +1,6 @@
 # Inference
 
-This page explains how to run inference — generating audio or classifying activities from new CSI data using a trained model.
+Once a model is trained, inference works in one of two modes: generating audio from new CSI input (Transformer and WGAN-GP), or classifying the activity from CSI + audio (CNN).
 
 ---
 

@@ -1,7 +1,5 @@
 # Hardware Setup
 
-This page covers the physical hardware setup required to capture WiFi CSI data with an ESP32.
-
 ---
 
 ## Components

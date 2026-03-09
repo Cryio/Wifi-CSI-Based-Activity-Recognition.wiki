@@ -1,7 +1,5 @@
 # Software Installation
 
-This page covers setting up the Python environment and all dependencies needed to run the full pipeline.
-
 ---
 
 ## Python Version

@@ -66,24 +66,24 @@ The system works by capturing and processing CSI and audio data from WiFi device
 
 ## Methodology Summary
 
-### 1. CSI Data Collection
+### CSI Data Collection
 ESP32 captures CSI over a WiFi network. Amplitude and phase per subcarrier are written to CSV over serial at 1 Mbaud.
 → [Data Collection](Data-Collection) | [Data Format](Data-Format)
 
-### 2. Audio Data Collection
+### Audio Data Collection
 Microphone records in parallel using PyAudio (44,100 Hz, 10 seconds). Both streams share a timestamp.
 → [Data Collection](Data-Collection)
 
-### 3. Data Processing
+### Data Processing
 - **Amplitude/Phase Heatmaps** from CSI → [Amplitude-Phase Heatmap](Amplitude-Phase-Heatmap)
 - **Mel-Spectrograms** from audio → [Mel-Spectrogram](Mel-Spectrogram)
 - Subcarrier filtering → top-8 selection → window analysis
 
-### 4. Model Training
+### Model Training
 A GAN processes CSI-derived images and audio spectrograms. A Transformer learns to translate CSI directly into audio.
 → [Model Architecture](Model-Architecture) | [Training](Training)
 
-### 5. Synchronization
+### Synchronization
 Shared timestamp in filenames ensures CSI and audio are always aligned.
 → [Data Collection](Data-Collection)
 

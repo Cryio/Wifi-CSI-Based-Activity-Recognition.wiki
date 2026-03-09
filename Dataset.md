@@ -1,14 +1,10 @@
 # Dataset
 
-This page describes the dataset collection methodology, data structure, activity labelling scheme, and data augmentation techniques used in the WiFi-CSI HAR system.
+The system was built around synchronized captures of WiFi CSI and audio across multiple indoor sessions. This page describes the collection methodology, data structure, labelling scheme, and augmentation techniques.
 
 ---
 
-## 1. Activity Definitions and Setup
-
-### Activity Selection
-
-The system monitors a set of distinct indoor activities:
+## Activity Definitions
 
 - **Walking** — continuous rhythmic footsteps, moderate frequency
 - **Running** — faster, higher-impact footsteps
@@ -35,7 +31,7 @@ These activities were chosen to vary enough in their CSI signature and acoustic 
 
 ---
 
-## 2. Recording Procedure
+## Recording Procedure
 
 ### Timing and Segmentation
 
@@ -57,11 +53,11 @@ These activities were chosen to vary enough in their CSI signature and acoustic 
 - **File format:** WAV (`<timestamp>.wav`)
 - **Sync:** Timestamps are aligned at the start of each capture
 
-→ See [Synchronization of Captures](Data-Collection) for the synchronization mechanism.
+→ See [Data Collection](Data-Collection) for the synchronization mechanism.
 
 ---
 
-## 3. Data Organization
+## Data Organization
 
 ```
 data_capture/
@@ -80,7 +76,7 @@ Each data session produces a **paired** CSI + audio file with the same timestamp
 
 ---
 
-## 4. Activity Labels
+## Activity Labels
 
 Activities are assigned **one-hot encoded** labels for supervised training:
 
@@ -96,7 +92,7 @@ Labels are assigned at session level during capture. The session type is noted i
 
 ---
 
-## 5. Data Format
+## Data Format
 
 ### CSI CSV
 
@@ -113,14 +109,13 @@ Standard PCM WAV, mono, 16-bit, recorded at native microphone rate (16–44.1 kH
 
 ---
 
-## 6. Data Augmentation
+## Data Augmentation
 
-To increase model robustness and reduce overfitting, both CSI and audio data are augmented before training.
+Augmentation is applied to both modalities to increase training set diversity and improve generalization to unseen conditions.
 
 ### CSI Augmentation
 
-**Noise Injection:**
-Gaussian noise is added to amplitude or phase values to simulate environmental variations:
+**Noise injection** adds small Gaussian noise to amplitude or phase values:
 
 $$X' = X + \mathcal{N}(0, \sigma^2)$$
 

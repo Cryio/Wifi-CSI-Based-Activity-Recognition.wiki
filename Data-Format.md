@@ -1,6 +1,6 @@
 # Data Format
 
-This page describes the structure and format of CSI data output by the ESP32 CSI Toolkit, and how to parse it in Python.
+Each `CSI_DATA` line produced by the ESP32 is a comma-separated record. This page describes the column structure and how to parse the data in Python.
 
 ---
 
@@ -153,5 +153,4 @@ def find_paired_files(csi_dir, audio_dir):
     return pairs
 ```
 
-→ See [Data Collection](Data-Collection) for details on how files are named and stored during capture.
-→ See [Data Processing Pipeline](Data-Processing-Pipeline) for the full processing steps.
+See [Data Collection](Data-Collection) for details on how files are named during capture, and [Data Processing Pipeline](Data-Processing-Pipeline) for how the raw CSVs are transformed into model inputs.

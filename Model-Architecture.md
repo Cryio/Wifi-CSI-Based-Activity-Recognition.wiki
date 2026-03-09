@@ -1,10 +1,10 @@
 # Model Architecture
 
-This project contains three distinct model architectures, developed progressively. This page describes all three.
+Four models have been developed across the project's history. They share the same data sources but approach the CSI–audio relationship differently.
 
 ---
 
-## Architecture Overview
+## Overview
 
 | Model | File | Framework | Purpose |
 |-------|------|-----------|---------|

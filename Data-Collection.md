@@ -1,6 +1,6 @@
 # Data Collection
 
-This page explains how to capture synchronized CSI and audio data using the scripts in `data_capture/`.
+Capture sessions produce two time-aligned files: a CSI CSV from the ESP32 and a WAV from the microphone. Both share an identical timestamp in their filename, which the rest of the pipeline uses to pair them.
 
 ---
 
@@ -9,7 +9,7 @@ This page explains how to capture synchronized CSI and audio data using the scri
 Data collection produces two synchronized files per session:
 
 | Output | Location | Contains |
-|--------|---------|---------|
+|--------|---------|----------|
 | `csi_data_<timestamp>.csv` | `data_capture/csi/` | Raw ESP32 CSI values, RSSI, channel info |
 | `audio_<timestamp>.wav` | `data_capture/audio/` | 10-second mono WAV at 44,100 Hz |
 

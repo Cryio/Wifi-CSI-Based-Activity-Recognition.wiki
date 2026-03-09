@@ -1,21 +1,18 @@
 # Amplitude-Phase Heatmap
 
-CSI amplitude and phase heatmaps are the primary visual representation used to analyze WiFi channel state information and prepare inputs for the CNN-based activity classifier.
+CSI amplitude and phase heatmaps are the main visual representation of channel state information used in this project. They're generated from raw CSI data and used as image inputs to the CNN classifier.
 
 ---
 
-## What Is a CSI Heatmap?
-
-A CSI heatmap maps time (x-axis) against subcarrier index (y-axis). The colour intensity at each point encodes the amplitude or phase value at that subcarrier at that moment in time.
-
-- **Amplitude heatmap:** Shows how signal strength varies across subcarriers over time. Human movement causes characteristic ripple patterns.
-- **Phase heatmap:** Shows phase shifts; more sensitive to small displacements than amplitude.
-
-Both are generated from the same raw CSI data — see [Data Format](Data-Format) for how amplitude and phase are extracted.
+## CSI Heatmaps
 
 ---
 
-## Example Heatmaps
+A heatmap maps time along the x-axis against subcarrier index on the y-axis, with colour encoding amplitude (or phase) at that moment. **Amplitude heatmaps** show how signal strength shifts as people move through the space; **phase heatmaps** capture subtler displacements, since phase is more sensitive to small movements than amplitude. Both are derived from the same raw CSI data — see [Data Format](Data-Format) for the extraction maths.
+
+---
+
+## Examples
 
 ### All-Subcarrier Amplitude Plot
 
@@ -123,11 +120,8 @@ tensor = transform(img).unsqueeze(0)  # shape: [1, 1, 128, 52]
 
 ---
 
-## Important Notes
+## Notes
 
-- The heatmap's time axis resolution is determined by the **CSI sample rate** (typically 100 Hz)
-- The number of subcarriers depends on the configured channel bandwidth (20 MHz → 52 subcarriers; 40 MHz → 114 subcarriers)
-- Filtering noise before plotting dramatically improves the visual clarity of motion patterns
-
-→ See [Data Processing Pipeline](Data-Processing-Pipeline) for the full pipeline context.
-→ See [Mel-Spectrogram](Mel-Spectrogram) for the equivalent audio visualization.
+- The time axis resolution is determined by the CSI sample rate (typically 100 Hz)
+- The subcarrier count depends on channel bandwidth: 20 MHz produces 52 subcarriers, 40 MHz produces 114
+- Applying a bandpass filter (0.1–15 Hz) before plotting significantly improves the visual clarity of motion patterns
