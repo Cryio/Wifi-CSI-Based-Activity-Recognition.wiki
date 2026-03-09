@@ -1,5 +1,3 @@
-# Hardware Setup
-
 ## Components
 
 | Component | Purpose | Notes |
