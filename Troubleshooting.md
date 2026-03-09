@@ -1,5 +1,3 @@
-# Troubleshooting
-
 Common problems and their solutions.
 
 ## Serial / ESP32 Issues
