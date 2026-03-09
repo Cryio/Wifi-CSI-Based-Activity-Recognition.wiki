@@ -1,5 +1,3 @@
-# WiFi-CSI-Based Activity Recognition — Wiki
-
 Welcome to the project wiki. Wi-Fi Channel State Information (CSI) provides a non-intrusive method for **Human Activity Recognition (HAR)** by analyzing variations in Wi-Fi signals due to movement. This project integrates deep learning techniques, including **Generative Adversarial Networks (GANs)** and a **Transformer**, to enhance recognition accuracy through feature extraction and classification.
 
 <div align="center">
