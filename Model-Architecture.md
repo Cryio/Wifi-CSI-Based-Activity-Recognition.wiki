@@ -2,8 +2,6 @@
 
 Four models have been developed across the project's history. They share the same data sources but approach the CSI–audio relationship differently.
 
----
-
 ## Overview
 
 | Model | File | Framework | Purpose |
@@ -11,8 +9,6 @@ Four models have been developed across the project's history. They share the sam
 | CSI→Audio Transformer | `data_capture/model.py` | PyTorch | Sequence-to-sequence: CSI time-series → audio waveform |
 | WGAN-GP | `data_capture/train_gan.py` | PyTorch | CSI-conditioned audio generation |
 | Multi-input CNN | `data_capture/CNN_model.py` | TensorFlow/Keras | Activity classification from CSI heatmap + audio spectrogram |
-
----
 
 ## 1. CSI→Audio Transformer (`model.py`)
 
@@ -94,8 +90,6 @@ The total loss is the mean across all three resolutions.
 - Chunks both into `CHUNK_SIZE=4096` sample windows (ignores chunks < 2048 samples)
 - 90/10 train/validation split (fixed seed=42)
 
----
-
 ## 2. WGAN-GP (`train_gan.py`)
 
 A **Wasserstein GAN with Gradient Penalty** trained to generate CSI-conditioned audio windows.
@@ -163,8 +157,6 @@ Data is processed in overlapping windows:
 - Normalizes CSI to [0, 1]
 - Pairs with audio from `data_capture/audio_matrix/` by filename
 
----
-
 ## 3. Multi-Input CNN (`CNN_model.py`)
 
 A dual-branch 2D CNN that fuses CSI heatmap images and audio mel-spectrogram images for activity classification.
@@ -212,8 +204,6 @@ Input (64×64×1)                      Input (128×128×1)
 | Number of classes | 10 |
 | Epochs | Not fixed (user-configurable) |
 
----
-
 ## 4. WaveNet-style Generator (`SVM and CNN models/audio_gen2.py`)
 
 An earlier experiment using a **dilated causal convolutional network** inspired by WaveNet, conditioned on CSI data.
@@ -248,8 +238,6 @@ Each `ResidualBlock` uses a **dilated causal convolution** with **gated activati
 $$y = \tanh(W_f * x + V_f * c) \odot \sigma(W_g * x + V_g * c)$$
 
 Where `c` is the CSI conditioning signal.
-
----
 
 ## Model Comparison
 

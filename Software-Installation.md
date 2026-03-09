@@ -1,7 +1,5 @@
 # Software Installation
 
----
-
 ## Python Version
 
 Python **3.8 or higher** is required. Python 3.10 is recommended.
@@ -12,8 +10,6 @@ Verify your version:
 python3 --version
 ```
 
----
-
 ## Setting Up a Virtual Environment (Recommended)
 
 ```bash
@@ -23,8 +19,6 @@ source venv/bin/activate       # Linux / macOS
 # or on Windows:
 venv\Scripts\activate
 ```
-
----
 
 ## Installing Dependencies
 
@@ -83,8 +77,6 @@ Also install `soundfile` for WAV loading in the Transformer training pipeline:
 pip install soundfile
 ```
 
----
-
 ## System-Level Dependencies
 
 ### PortAudio (required by PyAudio)
@@ -112,8 +104,6 @@ brew install portaudio
 sudo apt install libsndfile1
 ```
 
----
-
 ## Full Install Sequence (Ubuntu/Debian/RPi OS)
 
 ```bash
@@ -139,8 +129,6 @@ sudo usermod -aG dialout $USER
 # Log out and back in for this to take effect
 ```
 
----
-
 ## Verify Installation
 
 Run a quick check to make sure the core imports work:
@@ -155,8 +143,6 @@ import tensorflow as tf
 print(f"TensorFlow {tf.__version__}")
 EOF
 ```
-
----
 
 ## ESP-IDF (for Flashing the ESP32)
 
@@ -176,8 +162,6 @@ cd ~/esp/esp-idf
 ```
 
 After installation, follow the [Hardware Setup](Hardware-Setup) page to flash the CSI example firmware.
-
----
 
 ## VS Code Extensions
 

@@ -2,8 +2,6 @@
 
 Once a model is trained, inference works in one of two modes: generating audio from new CSI input (Transformer and WGAN-GP), or classifying the activity from CSI + audio (CNN).
 
----
-
 ## Transformer Inference (`inference.py`)
 
 **Script:** `data_capture/inference.py`
@@ -54,8 +52,6 @@ for each time step t:
 
 The 512-token context window prevents memory explosion on long sequences.
 
----
-
 ## WGAN-GP Inference
 
 To generate audio using the pre-trained WGAN-GP generator:
@@ -78,8 +74,6 @@ with torch.no_grad():
     # generated_audio shape: [1, 1, 64]
 ```
 
----
-
 ## WaveNet Inference (`SVM and CNN models/audio_gen2.py`)
 
 The `generate_audio()` function in `audio_gen2.py` handles WaveNet inference:
@@ -101,8 +95,6 @@ The function:
 2. Interpolates the CSI to match audio length
 3. Saves the generated waveform as a WAV file using `torchaudio`
 
----
-
 ## Output Audio Samples
 
 Example generated audio files are saved in `SVM and CNN models/output/`:
@@ -114,8 +106,6 @@ Example generated audio files are saved in `SVM and CNN models/output/`:
 | `csi_aware_original_model.wav` | Original audio passed through model |
 | `csi_aware_standard.wav` | Standard (unconditional) generation |
 | `csi_aware_comparison.png` | Waveform + spectrogram comparison plot |
-
----
 
 ## File Timestamp Matching
 
@@ -133,8 +123,6 @@ pattern = r'(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.\d+)'
 ```
 
 If CSI and audio files are within **60 seconds** of each other (by timestamp), they are considered a matching pair.
-
----
 
 ## Debugging Mismatched Pairs
 

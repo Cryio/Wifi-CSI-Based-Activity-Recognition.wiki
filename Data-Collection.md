@@ -2,8 +2,6 @@
 
 Capture sessions produce two time-aligned files: a CSI CSV from the ESP32 and a WAV from the microphone. Both share an identical timestamp in their filename, which the rest of the pipeline uses to pair them.
 
----
-
 ## Overview
 
 Data collection produces two synchronized files per session:
@@ -15,16 +13,12 @@ Data collection produces two synchronized files per session:
 
 Both files share an identical timestamp in their filename, which the pipeline uses to pair them later.
 
----
-
 ## Prerequisites
 
 - ESP32 is flashed with CSI firmware and connected via USB (see [Hardware Setup](Hardware-Setup))
 - Serial port is available at `/dev/ttyUSB0` (see [Detecting ESP32 on Linux](Detecting-ESP32-on-Linux))
 - Your user is in the `dialout` group
 - Python environment is set up with `pyaudio` and `pyserial` installed (see [Software Installation](Software-Installation))
-
----
 
 ## Running a Capture Session
 
@@ -63,8 +57,6 @@ cd data_capture
 bash run_record_both.sh
 ```
 
----
-
 ## What Happens During Capture
 
 `record_both.py` starts two threads simultaneously:
@@ -83,8 +75,6 @@ Thread 2 (main): AudioCapture
 ```
 
 Both threads use a shared timestamp generated at the start of the session to ensure filenames match.
-
----
 
 ## Output File Format
 
@@ -123,8 +113,6 @@ One row per CSI packet received from the ESP32. Columns:
 - Bit depth: 16-bit PCM
 - Duration: 10 seconds
 
----
-
 ## Capture Configuration
 
 All configuration is at the top of `record_both.py`:
@@ -139,8 +127,6 @@ AUDIO_DIR = 'audio/'
 
 Change `SERIAL_PORT` if your ESP32 appears at `/dev/ttyUSB1`, `/dev/ttyACM0`, etc.
 
----
-
 ## Capturing Audio Separately
 
 To record audio independently (without CSI), use `audio_capture.py`:
@@ -150,8 +136,6 @@ python3 audio_capture.py
 ```
 
 This saves WAV files to `data_capture/audio/` and logs timestamps to `data_capture/timestamps.csv`.
-
----
 
 ## Dataset Structure Over Time
 
@@ -166,8 +150,6 @@ Earlier snapshots of the pipeline are preserved in:
 - `data_capture_24⁄08⁄2024/`
 - `data_capture_03⁄10⁄2024/`
 - `data_capture_27⁄10⁄2024/`
-
----
 
 ## Tips for Good Data Quality
 

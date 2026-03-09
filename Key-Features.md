@@ -1,7 +1,5 @@
 # Key Features
 
----
-
 ## Non-Intrusive Monitoring
 
 Wi-Fi CSI captures how signal amplitude and phase vary across subcarriers as objects move through a space. Every footstep, arm gesture, or posture change leaves a distinct pattern in the received signal — the system infers activity from these variations without requiring line-of-sight or storing any visual data. This makes it well-suited for privacy-sensitive environments such as hospitals, care homes, and workplaces.
@@ -15,8 +13,6 @@ Wi-Fi CSI captures how signal amplitude and phase vary across subcarriers as obj
 | Low-light | Requires illumination | Unaffected |
 | Cost | High (specialized cameras) | Reuses existing WiFi hardware |
 | Wearable required | No | No |
-
----
 
 ## IoT Device Compatibility
 
@@ -37,8 +33,6 @@ To capture CSI, devices must have chipsets that support CSI extraction:
 
 A standard ESP32 board captures CSI at real-time rates and streams it over serial at 1 Mbaud. The host PC filters for `CSI_DATA` lines and writes them to CSV — no specialist hardware is required beyond the development board itself.
 
----
-
 ## Deep Learning Integration
 
 Raw CSI values aren't fed directly to a model. Instead, amplitude and phase data is rendered as 2D heatmaps ([Amplitude-Phase Heatmap](Amplitude-Phase-Heatmap)), and audio recordings are converted to mel-spectrograms ([Mel-Spectrogram](Mel-Spectrogram)). Both image types are then processed by CNNs, treating activity recognition as image classification.
@@ -53,8 +47,6 @@ Raw CSI values aren't fed directly to a model. Instead, amplitude and phase data
 | **WaveNet** (`audio_gen2.py`) | CSI + audio | Dilated causal convolutional generator |
 
 See [Model Architecture](Model-Architecture) for full details.
-
----
 
 ## Multi-Modal Data Fusion
 

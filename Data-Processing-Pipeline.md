@@ -2,8 +2,6 @@
 
 This page describes how raw CSI and audio data is transformed into model-ready inputs.
 
----
-
 ## Pipeline Overview
 
 ```
@@ -34,8 +32,6 @@ audio_matrix/
 
 All scripts skip already-processed files, so you can re-run them incrementally after adding new captures.
 
----
-
 ## Step 1 — CSI Matrix Extraction (`csi_to_matrix.py`)
 
 **Input:** `data_capture/csi/csi_data_*.csv`
@@ -61,8 +57,6 @@ Output matrices are shaped `[num_packets × num_subcarriers]` and saved as CSV.
 python3 data_capture/csi_to_matrix.py
 ```
 
----
-
 ## Step 2 — Audio Matrix Conversion (`wav_to_matrix.py`)
 
 **Input:** `data_capture/audio/audio_*.wav`
@@ -87,8 +81,6 @@ Available resampling methods:
 ```bash
 python3 data_capture/wav_to_matrix.py
 ```
-
----
 
 ## Step 3 — Active Subcarrier Filtering (`high_filter.py`)
 
@@ -122,8 +114,6 @@ A subcarrier must also have:
 | `window_size` | 5 | Sliding window size |
 | `std_threshold` | 1.2 | Change sensitivity within windows |
 
----
-
 ## Step 4 — Top-8 Subcarrier Selection (`select_top_subcarriers.py`)
 
 **Input:** `data_capture/csi/filtered/`
@@ -149,8 +139,6 @@ Each session produces:
 - `top8_metadata_<filename>.txt` — which subcarriers were selected and their scores
 
 > **Minimum requirement:** At least 20 samples in the session. Files with fewer samples are skipped.
-
----
 
 ## Step 5 — Visualization
 
@@ -214,8 +202,6 @@ Generates mel-spectrogram and time-series plots for each WAV recording using `li
 
 → See [Mel-Spectrogram](Mel-Spectrogram) for full details.
 
----
-
 ## Step 6 — Cross-Correlation Analysis (`cross-correlation.py`)
 
 **Input:** `data_capture/csi_amplitude/`, `data_capture/csi_phase/`, `data_capture/audio_matrix/`
@@ -233,8 +219,6 @@ Computes the cross-correlation between each CSI subcarrier and the paired audio 
 6. Save:
    - Cross-correlation matrices as CSV
    - Grid plots (8 subcarriers per row) as PNG
-
----
 
 ## Step 7 — Window Analysis (`window_analysis.py`)
 
@@ -275,8 +259,6 @@ The `CSIWindowAnalyzer` class applies sliding window segmentation and extracts f
 
 Also available as a Jupyter notebook: `data_capture/window_analysis.ipynb`
 
----
-
 ## Running the Full Pipeline
 
 ```bash
@@ -296,8 +278,6 @@ python3 csi_plot.py
 python3 audio_plot.py
 python3 "cross-correlation.py"
 ```
-
----
 
 ## Output Directory Summary
 

@@ -2,8 +2,6 @@
 
 Performance metrics, known challenges, and planned improvements.
 
----
-
 ## Current Findings
 
 ### Initial Results
@@ -32,8 +30,6 @@ After training the CNN model on combined CSI and audio data, the initial activit
 - **Multi-modal fusion outperforms CSI-only** — combining CSI amplitude/phase features with audio mel-spectrograms provides better classification, especially for dynamic activities (walking, falling)
 - **Top-8 subcarrier selection** reduces feature dimensionality while retaining the most informative signal components
 - **WGAN-GP data augmentation** expands the training set and improves generalization to unseen environments
-
----
 
 ## Performance Metrics
 
@@ -79,8 +75,6 @@ plt.savefig("confusion_matrix.png", dpi=150)
   <br><em>Model comparison: CSI-aware approaches vs baseline</em>
 </div>
 
----
-
 ### Challenges and Limitations
 
 ### 1. Wi-Fi Signal Interference
@@ -107,8 +101,6 @@ plt.savefig("confusion_matrix.png", dpi=150)
 - A model trained in one environment may fail to generalize to another
 - **Mitigation:** Diverse recording environments during data collection; domain adaptation techniques
 
----
-
 ### Planned Improvements
 
 | Improvement | Description |
@@ -119,8 +111,6 @@ plt.savefig("confusion_matrix.png", dpi=150)
 | Expanded dataset | More activities, more sessions, more environments |
 | Real-time inference | Optimize model for low-latency on-device inference |
 | Cross-validation | K-fold cross-validation for more reliable accuracy estimates |
-
----
 
 → See [Training](Training) for model training details and hyperparameters.
 → See [Inference](Inference) for real-time classification usage.

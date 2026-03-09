@@ -2,16 +2,6 @@
 
 Academic papers, tools, and resources that informed the design and implementation of this project.
 
----
-
-## Project Publication
-
-1. **Rai, M. et al.** — *BeatWave: WiFi CSI-Based Human Activity Recognition with Multi-Modal Audio Correlation* (Submission M-2633)
-   [m2633-rai final.pdf](m2633-rai final.pdf)
-   The primary paper describing this project's methodology, architecture, and results.
-
----
-
 ## Primary References
 
 ### CSI-Based Human Activity Recognition
@@ -52,8 +42,6 @@ Academic papers, tools, and resources that informed the design and implementatio
    `Refrences/WiDriver Driver Activity Recognition System Based on WiFi CSI.pdf`
    Specialized driver-activity application of CSI-based HAR.
 
----
-
 ### Audio Processing and Deep Learning
 
 10. **van den Oord, A. et al.** — *"WaveNet: A Generative Model for Raw Audio"* (DeepMind, 2016)
@@ -76,15 +64,11 @@ Academic papers, tools, and resources that informed the design and implementatio
     `Refrences/waspaa09.pdf`
     WASPAA 2009 workshop paper on audio processing.
 
----
-
 ### Tabla and Percussion Research
 
 15. **S. Gupta et al.** — *"Discovery of Syllabic Percussion Patterns in Tabla Solo Recordings"*, ISMIR 2015
     [http://hdl.handle.net/10230/25697](http://hdl.handle.net/10230/25697)
     Rhythmic pattern discovery in tabla recordings — explores CSI-like time-frequency methods in audio.
-
----
 
 ### Wireless Communication and Security
 
@@ -100,8 +84,6 @@ Academic papers, tools, and resources that informed the design and implementatio
     `Refrences/IEEE-TBE-1989.pdf`
     Historical IEEE baseline paper.
 
----
-
 ### Tools and Libraries
 
 | Tool | Use | Link |
@@ -115,14 +97,10 @@ Academic papers, tools, and resources that informed the design and implementatio
 | **SciPy** | Bandpass filtering for CSI | [scipy.org](https://www.scipy.org) |
 | **scikit-learn** | Preprocessing, metrics, cross-validation | [scikit-learn.org](https://scikit-learn.org) |
 
----
-
 ### Conference Papers (COMSNETS 2024)
 
 See `Refrences/comsnets2024 (1).pdf` for the COMSNETS 2024 paper(s) relevant to this project's methodology.
 
 Also see `Refrences/s41598-019-55599-5.pdf` and `Refrences/s40601-013-0009-x.pdf` for additional peer-reviewed references on wearable-free HAR systems.
-
----
 
 → [Back to Home](Home)

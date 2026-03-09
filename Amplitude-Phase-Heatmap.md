@@ -2,15 +2,9 @@
 
 CSI amplitude and phase heatmaps are the main visual representation of channel state information used in this project. They're generated from raw CSI data and used as image inputs to the CNN classifier.
 
----
-
 ## CSI Heatmaps
 
----
-
 A heatmap maps time along the x-axis against subcarrier index on the y-axis, with colour encoding amplitude (or phase) at that moment. **Amplitude heatmaps** show how signal strength shifts as people move through the space; **phase heatmaps** capture subtler displacements, since phase is more sensitive to small movements than amplitude. Both are derived from the same raw CSI data — see [Data Format](Data-Format) for the extraction maths.
-
----
 
 ## Examples
 
@@ -23,8 +17,6 @@ A heatmap maps time along the x-axis against subcarrier index on the y-axis, wit
 
 This plot shows the raw amplitude of every subcarrier stacked vertically. Bands of high activity indicate motion events.
 
----
-
 ### Amplitude Heatmap (Session 1)
 
 <div align="center">
@@ -32,16 +24,12 @@ This plot shows the raw amplitude of every subcarrier stacked vertically. Bands 
   <br><em>CSI amplitude heatmap — session 2024-09-25 16:27</em>
 </div>
 
----
-
 ### Amplitude Heatmap (Session 2)
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/Cryio/Wifi-CSI-Based-Activity-Recognition/main/data_capture/csi_plot/csi_data_2024-09-25_22-01-04.590_heatmap.png" width="80%" alt="CSI amplitude heatmap session 2">
   <br><em>CSI amplitude heatmap — session 2024-09-25 22:01</em>
 </div>
-
----
 
 ## Generating the Heatmap
 
@@ -94,8 +82,6 @@ plt.savefig("csi_heatmap.png", dpi=150)
 plt.show()
 ```
 
----
-
 ## Using Heatmaps as CNN Input
 
 The 2D CNN (`CNN_model.py`) accepts heatmaps as image tensors:
@@ -117,8 +103,6 @@ transform = transforms.Compose([
 img = Image.fromarray((filtered * 255).astype('uint8'))
 tensor = transform(img).unsqueeze(0)  # shape: [1, 1, 128, 52]
 ```
-
----
 
 ## Notes
 

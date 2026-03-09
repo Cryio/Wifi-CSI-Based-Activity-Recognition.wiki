@@ -18,15 +18,17 @@ Welcome to the project wiki. Wi-Fi Channel State Information (CSI) provides a no
   <em>Left: Mel-spectrogram of synchronized audio capture. Right: Audio time-series.</em>
 </div>
 
----
+## Publication
+
+This project is documented in the following paper:
+
+> **Rai, M. et al.** — *BeatWave: WiFi CSI-Based Human Activity Recognition with Multi-Modal Audio Correlation* (Submission M-2633) — [PDF](m2633-rai final.pdf)
 
 ## Overview
 
 The Internet of Things (IoT) has significantly advanced Human Activity Recognition (HAR), especially in smart home environments. Traditionally, vision-based methods such as cameras raise privacy concerns when used for continuous monitoring. This project bypasses these concerns by leveraging **WiFi Channel State Information (CSI)** to monitor and classify human activities.
 
 The system works by capturing and processing CSI and audio data from WiFi devices (ESP32 via USB serial), converting this data into an appropriate format for deep learning models.
-
----
 
 ## Key Features
 
@@ -37,8 +39,6 @@ The system works by capturing and processing CSI and audio data from WiFi device
 - **Multiple Model Architectures** — Transformer (CSI→Audio), WGAN-GP, and 2D CNN available.
 
 → See [Key Features](Key-Features) for detailed explanations.
-
----
 
 ## Quick Navigation
 
@@ -62,8 +62,6 @@ The system works by capturing and processing CSI and audio data from WiFi device
 | [References](References) | Academic papers referenced in this project |
 | [Troubleshooting](Troubleshooting) | Common errors and fixes |
 
----
-
 ## Methodology Summary
 
 ### CSI Data Collection
@@ -86,8 +84,6 @@ A GAN processes CSI-derived images and audio spectrograms. A Transformer learns 
 ### Synchronization
 Shared timestamp in filenames ensures CSI and audio are always aligned.
 → [Data Collection](Data-Collection)
-
----
 
 ## System Overview
 
@@ -119,8 +115,6 @@ record_both.py ──────────────── Microphone (PyAu
            CNN_model.py    (CSI heatmap + Audio spectrogram → activity class)
 ```
 
----
-
 ## Hardware Requirements
 
 | Component | Details |
@@ -130,8 +124,6 @@ record_both.py ──────────────── Microphone (PyAu
 | Microphone | Any PyAudio-compatible device (USB or built-in) |
 | USB cable | **Data-capable** USB cable (not charge-only) |
 | WiFi router | Standard 2.4 GHz router as transmitter |
-
----
 
 ## Technology Stack
 
@@ -143,8 +135,6 @@ record_both.py ──────────────── Microphone (PyAu
 | Signal processing | `numpy`, `scipy`, `librosa` |
 | Deep learning | PyTorch (Transformer, WGAN-GP) + TensorFlow/Keras (CNN) |
 | Visualization | `matplotlib`, `seaborn` |
-
----
 
 ## Project Structure
 
@@ -159,8 +149,6 @@ record_both.py ──────────────── Microphone (PyAu
 ├── generator.pth           ← Pre-trained WGAN-GP generator weights
 └── README.md
 ```
-
----
 
 ## Results (Ongoing)
 

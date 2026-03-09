@@ -5,8 +5,6 @@ This page walks through the complete process of flashing CSI-capable firmware on
 **Prerequisites:** ESP-IDF v4.3 must be installed and sourced before proceeding.
 → See [Hardware Setup](Hardware-Setup) for ESP-IDF installation instructions.
 
----
-
 ## 1. Clone the ESP32 CSI Toolkit
 
 ```bash
@@ -24,15 +22,11 @@ The toolkit provides three sub-projects:
 
 For this project, **`active_sta`** is used (ESP32 connects to the same network as the host PC).
 
----
-
 ## 2. Navigate to the Sub-project
 
 ```bash
 cd active_sta
 ```
-
----
 
 ## 3. Configure via menuconfig
 
@@ -57,8 +51,6 @@ Navigate to each setting using the arrow keys and Enter.
 
 Press `S` to save, then `Q` to quit.
 
----
-
 ## 4. Build and Flash
 
 Connect the ESP32 board via USB, then:
@@ -78,8 +70,6 @@ I (1234) wifi: connected with <SSID>
 CSI_DATA,<timestamp>,<data...>
 CSI_DATA,<timestamp>,<data...>
 ```
-
----
 
 ## 5. Collect CSI Data
 
@@ -115,8 +105,6 @@ with open('my-experiment-file.csv', 'w') as f:
             f.write(line)
 ```
 
----
-
 ## 6. Verify the Output
 
 The CSV file should contain lines like:
@@ -127,8 +115,6 @@ CSI_DATA,1632575235123,-55,6,20,2,0.17,0.18,0.19,...
 Columns: `Type, Timestamp, RSSI, Channel, Bandwidth, MCS, [Amplitude/Phase per subcarrier...]`
 
 → See [Data Format](Data-Format) for the full column description.
-
----
 
 ## Troubleshooting
 

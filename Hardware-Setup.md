@@ -1,7 +1,5 @@
 # Hardware Setup
 
----
-
 ## Components
 
 | Component | Purpose | Notes |
@@ -11,8 +9,6 @@
 | Host computer | Runs capture scripts | Linux preferred; Raspberry Pi 4 works well |
 | Microphone (optional) | Synchronized audio capture | Any PyAudio-compatible device |
 | WiFi access point | Acts as the CSI transmitter | Your regular router works |
-
----
 
 ## ESP32 Board Variants
 
@@ -26,8 +22,6 @@ The USB-to-serial chip on your ESP32 determines which driver you need:
 
 If you're unsure which chip your board has, run `lsusb` after plugging it in — see [Detecting ESP32 on Linux](Detecting-ESP32-on-Linux).
 
----
-
 ## Physical Setup
 
 1. **Connect the ESP32** to your host computer via USB.
@@ -35,8 +29,6 @@ If you're unsure which chip your board has, run `lsusb` after plugging it in —
 3. **Flash the CSI firmware** to the ESP32 (see below).
 4. **Connect a microphone** if you want synchronized audio capture.
 5. **Place the ESP32** in your target environment. The ESP32 should have line-of-sight (or near line-of-sight) to where you'll perform activities.
-
----
 
 ## ESP-IDF (v4.3)
 
@@ -78,8 +70,6 @@ idf.py --version
 
 The VS Code extension (`SVM and CNN models/esp-idf-extension-1.7.0.vsix`) integrates flashing, monitoring, and menuconfig into VS Code.
 
----
-
 ## ESP32 CSI Toolkit
 
 The project uses [Steven Hernandez's ESP32 CSI Toolkit](https://stevenmhernandez.github.io/ESP32-CSI-Tool/) to configure the CSI capture firmware.
@@ -105,8 +95,6 @@ The toolkit has three sub-projects:
 | `active_sta/` | Active Station | CSI transmitter (connects to router) |
 | `active_ap/` | Active Access Point | CSI receiver acting as AP |
 | `passive/` | Passive | Passive CSI collection (listen-only) |
-
----
 
 ## Flashing the ESP32 for CSI Output
 
@@ -191,8 +179,6 @@ The 26 CSV columns captured by `record_both.py` are:
 | 25 | CSI_Data | Raw CSI complex values `[real1 imag1 real2 imag2 ...]` |
 | 26 | Timestamp | Host-side timestamp |
 
----
-
 ## Raspberry Pi 4 as Host
 
 The project was also developed with a **Raspberry Pi 4** as the host for running capture scripts headlessly.
@@ -218,8 +204,6 @@ sudo apt-mark hold raspberrypi-kernel-headers raspberrypi-kernel
 ```
 
 > **Note:** The nexmon approach was explored early in the project but is **not used in the current pipeline**. The current pipeline uses the ESP32 over serial.
-
----
 
 ## Placement Tips
 

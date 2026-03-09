@@ -4,8 +4,6 @@ Audio captures are converted to mel-spectrograms before being passed to the CNN 
 
 Human activities produce characteristic acoustic textures in these images. Footsteps create rhythmic bursts of low-frequency energy; chair movement produces sharp broadband spikes; sustained sitting is largely quiet.
 
----
-
 ## Examples
 
 ### Session 2024-09-25 22:01
@@ -20,8 +18,6 @@ Human activities produce characteristic acoustic textures in these images. Foots
   <br><em>Raw audio waveform — same session</em>
 </div>
 
----
-
 ### Session 2024-09-25 16:27
 
 <div align="center">
@@ -29,16 +25,12 @@ Human activities produce characteristic acoustic textures in these images. Foots
   <br><em>Mel-spectrogram — session 2024-09-25 16:27</em>
 </div>
 
----
-
 ### Session 2024-10-27
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/Cryio/Wifi-CSI-Based-Activity-Recognition/main/data_capture/audio_plot/2024-10-27_20-06-08.714_spectrogram.png" width="80%" alt="Mel-spectrogram session 2024-10-27">
   <br><em>Mel-spectrogram — session 2024-10-27 20:06</em>
 </div>
-
----
 
 ## Generating Spectrograms
 
@@ -94,8 +86,6 @@ plt.savefig("mel_spectrogram.png", dpi=150)
 plt.show()
 ```
 
----
-
 ## Using Spectrograms as CNN Input
 
 The 2D CNN (`CNN_model.py`) uses mel-spectrograms as one branch of input (the other being CSI heatmaps):
@@ -124,8 +114,6 @@ def load_spectrogram_tensor(audio_path, n_mels=128, target_size=(128, 128)):
     return transform(img).unsqueeze(0)   # shape: [1, 1, 128, 128]
 ```
 
----
-
 ## Key Parameters
 
 | Parameter | Value | Description |
@@ -135,8 +123,6 @@ def load_spectrogram_tensor(audio_path, n_mels=128, target_size=(128, 128)):
 | `hop_length` | 512 | Step between frames |
 | `n_mels` | 128 | Number of mel frequency bins |
 | `fmax` | 8000 Hz | Maximum frequency |
-
----
 
 ## Synchronization with CSI
 

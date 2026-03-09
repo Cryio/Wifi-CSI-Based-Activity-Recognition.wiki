@@ -2,8 +2,6 @@
 
 The system was built around synchronized captures of WiFi CSI and audio across multiple indoor sessions. This page describes the collection methodology, data structure, labelling scheme, and augmentation techniques.
 
----
-
 ## Activity Definitions
 
 - **Walking** — continuous rhythmic footsteps, moderate frequency
@@ -29,8 +27,6 @@ These activities were chosen to vary enough in their CSI signature and acoustic 
 - Microphone positioned near the activity area for audio capture
 - Both CSI and audio recording started simultaneously via `data_capture/record_both.py`
 
----
-
 ## Recording Procedure
 
 ### Timing and Segmentation
@@ -55,8 +51,6 @@ These activities were chosen to vary enough in their CSI signature and acoustic 
 
 → See [Data Collection](Data-Collection) for the synchronization mechanism.
 
----
-
 ## Data Organization
 
 ```
@@ -74,8 +68,6 @@ data_capture/
 
 Each data session produces a **paired** CSI + audio file with the same timestamp in the filename.
 
----
-
 ## Activity Labels
 
 Activities are assigned **one-hot encoded** labels for supervised training:
@@ -89,8 +81,6 @@ Activities are assigned **one-hot encoded** labels for supervised training:
 | Falling | `[0, 0, 0, 0, 1]` |
 
 Labels are assigned at session level during capture. The session type is noted in a metadata file or in the filename convention used during capture.
-
----
 
 ## Data Format
 
@@ -106,8 +96,6 @@ Timestamp, RSSI, Channel, Bandwidth, MCS, Amplitude_Subcarrier_1, ..., Phase_Sub
 Standard PCM WAV, mono, 16-bit, recorded at native microphone rate (16–44.1 kHz).
 
 → See [Data Format](Data-Format) for full field descriptions and parsing examples.
-
----
 
 ## Data Augmentation
 
@@ -154,8 +142,6 @@ csi_aug = csi + np.random.normal(0, sigma, csi.shape)
 np.random.seed(seed)
 audio_aug = audio + np.random.normal(0, sigma * 0.01, audio.shape)
 ```
-
----
 
 → See [Data Processing Pipeline](Data-Processing-Pipeline) for how raw data is transformed into model inputs.
 → See [Training](Training) for how augmented data is used during model training.

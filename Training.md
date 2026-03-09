@@ -1,12 +1,8 @@
 # Training
 
----
-
 ## Prerequisites
 
 Before training, complete Steps 1–4 of the [Data Processing Pipeline](Data-Processing-Pipeline) (CSI matrices, audio matrices, filtering, top-8 selection) and confirm that `data_capture/csi/top_csi_filtered/` and `data_capture/audio_matrix/` are populated. PyTorch must also be installed (see [Software Installation](Software-Installation)).
-
----
 
 ## Training the Transformer (Recommended Model)
 
@@ -64,8 +60,6 @@ BATCH_SIZE = 6         # Reduce if running out of VRAM
 EPOCHS = 30
 CHUNK_SIZE = 4096      # Sequence length per window
 ```
-
----
 
 ## Training the WGAN-GP
 
@@ -206,8 +200,6 @@ BETAS = (0.5, 0.999)
 LAMBDA_GP = 10.0       # Gradient penalty weight
 ```
 
----
-
 ## Training the WaveNet Generator
 
 **Script:** `SVM and CNN models/audio_gen2.py`
@@ -226,8 +218,6 @@ This creates `data_paths.csv` by pairing files from `data_capture/csi_amplitude_
 
 Saves the trained model as `wavenet1.pth`.
 
----
-
 ## Training the CNN Classifier
 
 **Script:** `data_capture/CNN_model.py`
@@ -245,8 +235,6 @@ This script:
 
 > **Note:** Activity labels are not yet defined in the current codebase. The 10-class softmax output assumes you have labelled training data. This model requires adaptation for your specific activity classes.
 
----
-
 ## Pre-trained Weights
 
 Two sets of pre-trained WGAN-GP weights are included in the repository:
@@ -259,8 +247,6 @@ Two sets of pre-trained WGAN-GP weights are included in the repository:
 | `SVM and CNN models/generator.pth` | Copy from earlier experiment run |
 
 To use these for inference without retraining, see [Inference](Inference).
-
----
 
 ## Checking GPU Availability
 

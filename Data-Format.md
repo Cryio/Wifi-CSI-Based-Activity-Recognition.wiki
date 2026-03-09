@@ -2,8 +2,6 @@
 
 Each `CSI_DATA` line produced by the ESP32 is a comma-separated record. This page describes the column structure and how to parse the data in Python.
 
----
-
 ## CSI Packet Structure
 
 Each `CSI_DATA` line produced by the ESP32 is a comma-separated record with the following structure:
@@ -31,8 +29,6 @@ CSI_DATA, <Timestamp>, <RSSI>, <Channel>, <Bandwidth>, <MCS>, <Amplitude_1>, ...
 CSI_DATA,1632575235,-55,6,20,2,0.17,0.18,0.19,0.21,0.15,...,0.05,-0.02,0.03,...
 ```
 
----
-
 ## Amplitude and Phase Calculations
 
 Raw CSI is delivered as complex numbers with **In-phase (I)** and **Quadrature (Q)** components.
@@ -55,8 +51,6 @@ phase = np.arctan2(imag, real)
 ```
 
 The ESP32 CSI Toolkit pre-computes these values, so the CSV contains amplitude and phase floats directly, not raw I/Q pairs.
-
----
 
 ## CSV File Format
 
@@ -86,8 +80,6 @@ phase_cols = df.filter(regex="Phase_Subcarrier")
 print(f"Amplitude columns: {amplitude_cols.shape[1]} subcarriers")
 print(f"Phase columns: {phase_cols.shape[1]} subcarriers")
 ```
-
----
 
 ## Preprocessing for Models
 
@@ -124,8 +116,6 @@ windows = []
 for start in range(0, len(data) - WINDOW_SIZE, STEP_SIZE):
     windows.append(data[start:start + WINDOW_SIZE])
 ```
-
----
 
 ## Matching CSI with Audio Files
 
