@@ -1,5 +1,3 @@
-# Dataset
-
 The system was built around synchronized captures of WiFi CSI and audio across multiple indoor sessions. This page describes the collection methodology, data structure, labelling scheme, and augmentation techniques.
 
 ## Activity Definitions
